@@ -8,7 +8,7 @@ def get_tea_info(tea_id=None):
         cursor = conn.cursor()
 
         if tea_id:
-            cursor.execute (f'''SELECT * FROM tea WHERE id = ?''', (tea_id))
+            cursor.execute (f'''SELECT * FROM tea WHERE id = ?''', (tea_id,))
             row = cursor.fetchone()
 
             if row:
@@ -22,15 +22,15 @@ def get_tea_info(tea_id=None):
                 return None
 
         else:
-            cursor.execute (f'''SELECT * FROM tea''')
+            cursor.execute ('''SELECT * FROM tea''')
             rows = cursor.fetchall()
 
             teas = []
             for row in rows:
                 tea_data = {
-                     'id': row[0],
+                    'id': row[0],
                     'name': row[1],
-                    'composition':[2]
+                    'composition':row[2]
                 }
                 teas.append(tea_data)
 
