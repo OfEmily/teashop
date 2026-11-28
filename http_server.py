@@ -20,6 +20,6 @@ def add_tea():
     add_teas.add_new_tea(body["name"], body["composition"])
     return "ok"
     
-if __name__ == "__main__":
+if __name__ == "__main__": # Начало чтения кода
     main()
 
