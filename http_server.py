@@ -4,7 +4,7 @@ from flask import Flask, request
 app = Flask("teashop_server")
 
 def main():
-    app.run(debug=True)
+    app.run(debug=True) #Запустить программу 
 
 @app.route("/tea/<tea_id>", methods=["GET"])
 def get_tea(tea_id):
